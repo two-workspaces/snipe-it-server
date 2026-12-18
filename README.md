@@ -50,7 +50,7 @@ In both cases set `MAIL_FROM_ADDR` to an address you may send from.
 
 **Upgrades.** Snipe-IT's code comes from the image, and its database migrates itself at the next start after a new image. Make and download a backup first.
 
-**Memory and cost.** MEMORYLINE
+**Memory and cost.** The stack runs within the 0.5 GB Free plan limit per service. In tests at 0.5 GB, 16 people clicking through it at once and six 12-megapixel photo uploads during a backup and a CSV export took Snipe-IT to about 320 MB and MariaDB to about 135 MB; at 1 GB with 24 people, 374 MB and 146 MB. Between requests they settle near 100 to 200 MB and 115 to 145 MB. Allow about $2 to $4 a month for memory at that level, plus CPU, volume storage and traffic. Under 2 GB, large uploads are handled one at a time so they can't run the service out of memory, and under 0.45 GB a page asks for more memory.
 
 Notes and limits:
 
