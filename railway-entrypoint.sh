@@ -203,6 +203,11 @@ workers=${SNIPEIT_APACHE_WORKERS:-$((workers < 3 ? 3 : workers > 48 ? 48 : worke
 printf '<IfModule mpm_prefork_module>\n\tServerLimit %s\n\tMaxRequestWorkers %s\n\tStartServers 2\n\tMinSpareServers 1\n\tMaxSpareServers 3\n\tMaxConnectionsPerChild 500\n</IfModule>\n' "$workers" "$workers" \
 	>/etc/apache2/conf-enabled/zz-workers.conf
 
+# Photo uploads take turns on small plans.
+if [ "$mem" -lt 2000000000 ]; then
+	echo 'auto_prepend_file = /usr/local/share/railway/upload-queue.php' >/etc/php/8.5/apache2/conf.d/99-upload-queue.ini
+fi
+
 stop_placeholder
 log "Snipe-IT is up at $APP_URL with up to $workers Apache workers"
 cd "$app" && exec supervisord -c /supervisord.conf

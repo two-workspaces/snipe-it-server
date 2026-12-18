@@ -7,7 +7,7 @@ FROM snipe/snipe-it:v8.8.6
 
 COPY railway/apache.conf /etc/apache2/conf-enabled/zz-railway.conf
 COPY railway/php.ini /etc/php/8.5/apache2/conf.d/99-railway.ini
-COPY railway/db.php railway/bootstrap.php railway/notice.php /usr/local/share/railway/
+COPY railway/db.php railway/bootstrap.php railway/notice.php railway/upload-queue.php /usr/local/share/railway/
 COPY --chmod=0755 railway/railway-notice railway/railway-scheduler /usr/local/bin/
 COPY --chmod=0755 railway-entrypoint.sh /usr/local/bin/railway-entrypoint
 
