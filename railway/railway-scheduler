@@ -1,0 +1,7 @@
+#!/bin/bash
+# Laravel's scheduler every minute, like the image's own loop (alerts, the weekly backup,
+# cleanup), without the line it logs whenever nothing is due.
+while true; do
+	/var/www/html/artisan schedule:run 2>&1 | grep --line-buffered -v -e 'No scheduled commands' -e '^[[:space:]]*$'
+	sleep 60
+done

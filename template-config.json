@@ -1,0 +1,184 @@
+{
+  "buckets": {},
+  "services": {
+    "3116db94-dd44-492b-b6f8-d9eae68720e8": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/snipe-it-server/main/icon.svg",
+      "name": "Snipe-IT",
+      "build": {
+        "dockerfilePath": "Dockerfile"
+      },
+      "source": {
+        "repo": "https://github.com/two-workspaces/snipe-it-server",
+        "rootDirectory": null
+      },
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/healthz",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/var/lib/snipeit"
+      },
+      "volumeMounts": {
+        "0806f5c0-096c-41ad-b5ad-5b9cfdfd05d4": {
+          "mountPath": "/var/lib/snipeit"
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        },
+        "tcpProxies": {}
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "8080",
+          "description": "Port Apache listens on; leave it at 8080.",
+          "isOptional": false
+        },
+        "APP_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Public HTTPS address, without a trailing slash. Change it when you add a custom domain.",
+          "isOptional": false
+        },
+        "APP_KEY": {
+          "defaultValue": "base64:${{secret(42, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}A=",
+          "description": "Generated encryption key for stored passwords, two-factor secrets and encrypted fields. Keep a copy and never change it.",
+          "isOptional": false
+        },
+        "ADMIN_USERNAME": {
+          "defaultValue": "admin",
+          "description": "Username of the first administrator, created when the database is installed.",
+          "isOptional": false
+        },
+        "ADMIN_PASSWORD": {
+          "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Password of the first administrator, set when the database is installed. Change it in Snipe-IT afterwards.",
+          "isOptional": false
+        },
+        "ADMIN_EMAIL": {
+          "defaultValue": "admin@example.com",
+          "description": "Email address of the first administrator, also used for alerts. Change it here before the first deploy, or in Snipe-IT later.",
+          "isOptional": false
+        },
+        "SITE_NAME": {
+          "defaultValue": "Snipe-IT",
+          "description": "Site name shown in the header when the database is installed; change it under Admin, Branding later.",
+          "isOptional": false
+        },
+        "APP_TIMEZONE": {
+          "defaultValue": "UTC",
+          "description": "Time zone for dates and scheduled alerts, like Europe/Berlin.",
+          "isOptional": false
+        },
+        "APP_LOCALE": {
+          "defaultValue": "en-US",
+          "description": "Default language, like en-US, en-GB, de-DE or fr-FR.",
+          "isOptional": false
+        },
+        "PHP_UPLOAD_LIMIT": {
+          "defaultValue": "100",
+          "description": "Largest upload in megabytes (photos, files, CSV imports, backups to restore).",
+          "isOptional": false
+        },
+        "DB_HOST": {
+          "defaultValue": "${{MariaDB.RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "MariaDB host on the private network; leave as is.",
+          "isOptional": false
+        },
+        "DB_PORT": {
+          "defaultValue": "3306",
+          "description": "MariaDB port; leave as is.",
+          "isOptional": false
+        },
+        "DB_DATABASE": {
+          "defaultValue": "${{MariaDB.MARIADB_DATABASE}}",
+          "description": "Database name, wired to the bundled MariaDB; leave as is.",
+          "isOptional": false
+        },
+        "DB_USERNAME": {
+          "defaultValue": "${{MariaDB.MARIADB_USER}}",
+          "description": "Database user, wired to the bundled MariaDB; leave as is.",
+          "isOptional": false
+        },
+        "DB_PASSWORD": {
+          "defaultValue": "${{MariaDB.MARIADB_PASSWORD}}",
+          "description": "Database password, wired to the bundled MariaDB; leave as is.",
+          "isOptional": false
+        },
+        "MAIL_MAILER": {
+          "defaultValue": "log",
+          "description": "How email is sent: log drops every message. Set smtp (Railway Pro) or microsoft-graph, with the settings in the README.",
+          "isOptional": false
+        },
+        "MAIL_FROM_ADDR": {
+          "defaultValue": "snipe-it@example.com",
+          "description": "Sender address of Snipe-IT's email.",
+          "isOptional": false
+        },
+        "MAIL_FROM_NAME": {
+          "defaultValue": "Snipe-IT",
+          "description": "Sender name of Snipe-IT's email.",
+          "isOptional": false
+        },
+        "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+          "defaultValue": "600",
+          "description": "Time for the first boot to install the database.",
+          "isOptional": false
+        }
+      }
+    },
+    "e8aea6e7-428b-4c72-8f28-340e12934af2": {
+      "icon": "https://raw.githubusercontent.com/docker-library/docs/master/mariadb/logo.png",
+      "name": "MariaDB",
+      "build": {},
+      "source": {
+        "image": "mariadb:11.4.14"
+      },
+      "deploy": {
+        "startCommand": "docker-entrypoint.sh mariadbd --datadir=/var/lib/mysql/data --innodb-buffer-pool-size=64M --max-connections=100 --key-buffer-size=8M --performance-schema=OFF",
+        "healthcheckPath": null,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/var/lib/mysql"
+      },
+      "volumeMounts": {
+        "ce3a7c13-7a15-4cf2-b8a3-e2f411180fd3": {
+          "mountPath": "/var/lib/mysql"
+        }
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "variables": {
+        "MARIADB_DATABASE": {
+          "defaultValue": "snipeit",
+          "description": "Database name.",
+          "isOptional": false
+        },
+        "MARIADB_USER": {
+          "defaultValue": "snipeit",
+          "description": "Database user for Snipe-IT.",
+          "isOptional": false
+        },
+        "MARIADB_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated database password.",
+          "isOptional": false
+        },
+        "MARIADB_ROOT_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated database administrator password.",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Time for MariaDB to shut down cleanly on redeploy.",
+          "isOptional": false
+        }
+      }
+    }
+  }
+}

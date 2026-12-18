@@ -1,0 +1,7 @@
+{
+  "name": "Snipe-IT",
+  "short_name": "Snipe-IT Server",
+  "description": "IT asset management: laptops, licenses, check-outs, audits, with MariaDB",
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/two-workspaces/snipe-it-server/main/icon.svg"
+}
