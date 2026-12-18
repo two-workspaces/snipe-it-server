@@ -22,6 +22,8 @@ RUN set -eux; \
 	sed -e '/^php artisan migrate --force$/d' -e '/^exec supervisord /d' /startup.sh >/usr/local/share/railway/image-startup.sh; \
 	grep -q '^command=/bin/bash -c .*artisan schedule:run' /supervisord.conf; \
 	sed -i 's#^command=/bin/bash -c .*artisan schedule:run.*#command=/usr/local/bin/railway-scheduler#' /supervisord.conf; \
+	grep -q 'access.log combined$' /etc/apache2/sites-enabled/000-default.conf; \
+	sed -i 's/access.log combined$/access.log combined env=!healthcheck/' /etc/apache2/sites-enabled/000-default.conf; \
 	for f in access other_vhosts_access; do ln -sf /dev/stdout /var/log/apache2/$f.log; done; \
 	ln -sf /dev/stderr /var/log/apache2/error.log; \
 	echo ok >/usr/local/share/railway/healthz
